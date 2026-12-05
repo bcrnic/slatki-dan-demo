@@ -7,8 +7,8 @@
 <title>Slatki dan · Poslastičarnica, Novi Sad (koncept redizajna)</title>
 <meta name="description" content="Poslastičarnica Slatki dan, Balzakova 29, Novi Sad. Torte po porudžbini, ekleri, makaroni, sladoled i praline. Otvoreno svakog dana 8–22.">
 <!--
-  KONCEPT REDIZAJNA – hipotetički prototip, nije zvaničan sajt.
-  Fotografije su isečci iz slike sa njihovog sajta (img/content.png, 980px) – za pravi sajt treba novo fotografisanje.
+  KONCEPT REDIZAJNA - hipotetički prototip, nije zvaničan sajt.
+  Fotografije su isečci iz slike sa njihovog sajta (img/content.png, 980px) - za pravi sajt treba novo fotografisanje.
   Nazivi proizvoda su ilustrativni. Cene namerno nisu izmišljene.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -221,7 +221,7 @@ html.sd-cursor-on :is(input,textarea,select,[contenteditable]){cursor:auto}
 
 <header id="hdr">
   <div class="wrap hdr">
-    <a class="logo" href="#" aria-label="Slatki dan – početna"><img src="img/logo.png" alt="Slatki dan"></a>
+    <a class="logo" href="#" aria-label="Slatki dan - početna"><img src="img/logo.png" alt="Slatki dan"></a>
     <nav class="main" aria-label="Glavna navigacija">
       <a href="#ponuda">Ponuda</a>
       <a href="#torte">Torte po porudžbini</a>
@@ -474,7 +474,7 @@ const st={vel:'8 parčadi',ukus:'Čokoladni mus',prilika:'Rođendan'};
 const $=id=>document.getElementById(id);
 const d=new Date();d.setDate(d.getDate()+2);$('datum').min=d.toISOString().slice(0,10);
 function render(){
-  const dt=$('datum').value?new Date($('datum').value).toLocaleDateString('sr-Latn-RS',{weekday:'long',day:'numeric',month:'long'}):'—';
+  const dt=$('datum').value?new Date($('datum').value).toLocaleDateString('sr-Latn-RS',{weekday:'long',day:'numeric',month:'long'}):'-';
   const n=$('natpis').value.trim();
   $('sum').innerHTML=`<b>${st.prilika}</b> · ${st.ukus}, ${st.vel}<br>Natpis: ${n?'„'+n.replace(/[<>&]/g,'')+'“':'bez natpisa'} · Preuzimanje: ${dt}`;
 }
@@ -489,6 +489,6 @@ $('builder').addEventListener('submit',e=>{
   $('err').textContent='Predlog sajta: upit nije poslat. Za pravu porudžbinu pozovite 021 30 13 590.';
 });
 </script>
-<script src="cursor.js?v=2"></script>
+<script src="cursor.js?v=3"></script>
 </body>
 </html>

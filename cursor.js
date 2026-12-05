@@ -1,4 +1,4 @@
-/* Slatki dan — kursor sa repom.
+/* Slatki dan - kursor sa repom.
    Tačka zamenjuje strelicu, za njom ide tanak rep koji se sužava i bledi.
    Iznad linkova i dugmadi tačka postaje prsten; u poljima forme vraća se običan kursor.
    Samo za miš; na telefonu i uz „smanji animacije“ ne radi ništa. Originalni kod za predlog sajta. */

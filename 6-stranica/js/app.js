@@ -1,4 +1,4 @@
-/* Slatki dan — zajednički layout, korpa i animacije */
+/* Slatki dan - zajednički layout, korpa i animacije */
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -46,7 +46,7 @@
   header.className = 'header';
   header.innerHTML = `
     <div class="container header-inner">
-      <a href="index.html" class="logo" aria-label="Slatki dan — početna"><img src="assets/logo.png" alt=""><span>Slatki dan</span></a>
+      <a href="index.html" class="logo" aria-label="Slatki dan - početna"><img src="assets/logo.png" alt=""><span>Slatki dan</span></a>
       <nav class="nav" aria-label="Glavna navigacija">${links.map(([h, t, id]) => `<a href="${h}" class="link-u ${page === id ? 'is-active' : ''}">${t}</a>`).join('')}</nav>
       <div class="header-actions">
         <a href="ponuda.html" class="btn btn-dark btn-order" data-magnetic>Poruči online</a>

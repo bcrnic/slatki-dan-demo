@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Torte po porudžbini — Slatki dan, Novi Sad (predlog sajta)</title>
+  <title>Torte po porudžbini - Slatki dan, Novi Sad (predlog sajta)</title>
   <meta name="description" content="Torte po porudžbini za rođendane, venčanja i krštenja. Slatki dan, Novi Sad.">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#F6E1EA">
@@ -117,7 +117,7 @@
   }
   function summary() {
     const s = state();
-    $('[data-sum]').innerHTML = [['Povod', s.occ], ['Veličina', s.size.s === 20 ? '20+ parčadi' : s.size.s + ' parčadi'], ['Ukus', s.flavor.n], ['Dekoracija', s.deco.n], ['Natpis', s.text || '—'], ['Datum', s.date ? new Date(s.date).toLocaleDateString('sr-RS') : '—']]
+    $('[data-sum]').innerHTML = [['Povod', s.occ], ['Veličina', s.size.s === 20 ? '20+ parčadi' : s.size.s + ' parčadi'], ['Ukus', s.flavor.n], ['Dekoracija', s.deco.n], ['Natpis', s.text || '-'], ['Datum', s.date ? new Date(s.date).toLocaleDateString('sr-RS') : '-']]
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   }
   form.addEventListener('input', summary); form.addEventListener('change', summary);
