@@ -4,3 +4,7 @@ Koncept redizajna sajta poslastičarnice Slatki dan (Novi Sad), napravljen kao p
 Ovo nije zvanični sajt: stranica ima `noindex`, oznaku „Predlog sajta“ i formu koja ne šalje upite.
 
 Fotografije i logo su sa postojećeg sajta poslastičarnice i koriste se samo za ovaj predlog.
+
+Verzije:
+- `/` redizajn, jedna stranica
+- `/secer/` kolač u heroju, posipanje šećerom u prahu

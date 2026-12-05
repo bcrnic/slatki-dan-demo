@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="sr-Latn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Slatki dan, Novi Sad (predlog sajta)</title>
+<meta name="description" content="Poslastičarnica Slatki dan, Balzakova 29, Novi Sad. Otvoreno svakog dana od 8 do 22.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Young+Serif&display=swap">
+<style>
+/* Layout: one cake on stage in front of one giant word; each cake repaints the whole room. Then quiet, full-bleed chapters. */
+:root{--choc:#2a1e17;--cocoa:#5b3a2a;--blush:#f3cfda;--pist:#bcc68c;--lilac:#806bab;--sugar:#fffaf7;
+--disp:"Young Serif",Georgia,serif;--body:"Instrument Sans",system-ui,sans-serif;--gut:max(clamp(16px,4vw,64px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--ink:#2a1e17}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--blush);color:var(--choc);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video,canvas{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;text-wrap:balance}p{margin:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;max-height:1200px;overflow:hidden;color:var(--ink);transition:color .6s;isolation:isolate}
+.world{position:absolute;inset:0;z-index:0;visibility:hidden}
+.world.prev{visibility:visible;z-index:1}.world.on{visibility:visible;z-index:2}
+.world.reveal{animation:open 1.15s cubic-bezier(.7,0,.15,1) both}
+@keyframes open{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
+.word{position:absolute;left:50%;top:calc(50% - 15svh);transform:translate(-50%,-50%);font-family:var(--disp);font-size:20vw;line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.bar{position:absolute;z-index:6;inset:0 0 auto;padding:22px var(--gut);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.bar img{height:34px;width:auto;transition:filter .6s;filter:brightness(0) opacity(.86)}.hero.light .bar img{filter:brightness(0) invert(1) opacity(1)}
+.bar nav{display:flex;gap:clamp(16px,2.4vw,36px);font-weight:500;font-size:15px}.bar nav a,.line{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s}.bar nav a:hover,.line:hover{background-size:100% 1px}
+.stage{position:absolute;z-index:4;left:50%;top:calc(50% + 13svh);width:min(660px,78svh,86vw);aspect-ratio:1.13;transform:translate(-50%,-50%);touch-action:pan-y}
+.cake{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateY(14%) rotate(-9deg) scale(.82);transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .35s;pointer-events:none}
+.cake.out{transform:translateY(-12%) rotate(10deg) scale(.86);transition:transform .5s cubic-bezier(.6,0,.9,.4),opacity .35s .1s}
+.cake.on{opacity:1;transform:none;transition-delay:.22s}
+.cake>div{position:relative;width:100%;will-change:transform;translate:var(--px,0) var(--py,0)}
+.cake img{width:100%;height:auto;filter:drop-shadow(0 26px 22px rgb(30 12 8/.3))}
+.cake canvas{position:absolute;inset:0;width:100%;height:100%}
+#sugar{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.foot{position:absolute;z-index:6;left:0;right:0;bottom:0;padding:0 var(--gut) clamp(20px,3.6vh,40px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
+.foot>*{pointer-events:auto}.hero h1{font-size:clamp(22px,2.1vw,32px);line-height:1.12;max-width:11em}
+.hint{font-size:14px;margin-top:12px;display:block}
+.pick{display:flex;gap:10px}.pick button{width:78px;height:78px;padding:9px;border:1.5px solid transparent;border-radius:50%;background:rgb(255 250 247/.3);display:grid;place-items:center;transition:background .3s,border-color .3s,transform .4s}
+.pick button:hover{transform:translateY(-4px)}.pick button[aria-pressed=true]{border-color:currentColor;background:rgb(255 250 247/.55)}
+/* statement */
+.say{background:var(--sugar);padding:clamp(90px,14vw,200px) var(--gut);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,110px);align-items:center}
+.say h2{font-size:clamp(46px,8.2vw,136px);line-height:.94;letter-spacing:-.035em}.say p{margin-top:32px;max-width:30em;font-size:19px}
+.oval{width:100%;max-width:470px;justify-self:center;aspect-ratio:.76;border-radius:50%;overflow:hidden;transform:rotate(var(--rot,-5deg))}
+.oval video{width:100%;height:100%;object-fit:cover;transform:rotate(calc(var(--rot,-5deg)*-1)) scale(1.12)}
+.vid{position:relative;display:grid}.vbtn{position:absolute;right:4%;bottom:4%;border:0;border-radius:99px;background:var(--choc);color:var(--sugar);padding:11px 18px;font-size:14px}
+/* sastojci */
+.made{background:var(--choc);color:var(--sugar);padding:clamp(80px,11vw,160px) var(--gut);display:grid;gap:clamp(70px,9vw,140px)}
+.made>h2{font-size:clamp(40px,6vw,96px)}
+.row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:end}.row:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.row:nth-of-type(even) .wipe{order:2}
+.wipe{position:relative;aspect-ratio:4/3;overflow:hidden;--w:50%;background:#aaa;touch-action:pan-y}
+.wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.12}.wipe .a{clip-path:inset(0 calc(100% - var(--w)) 0 0)}
+.wipe .clip{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--w)) 0 0)}
+.wipe::after{content:"";position:absolute;top:0;bottom:0;left:var(--w);width:2px;margin-left:-1px;background:var(--sugar)}
+.wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:2}.wipe:has(input:focus-visible){outline:2px solid var(--blush);outline-offset:4px}
+.row h3{font-size:clamp(34px,4.2vw,66px);margin-bottom:22px}.row ul{list-style:none;margin:0;padding:0;font-size:19px}.row li{padding:11px 0;border-top:1px solid rgb(255 250 247/.22)}
+/* torte */
+.torte{background:var(--pist);padding:clamp(90px,12vw,180px) var(--gut);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+.torte figure{margin:0;overflow:hidden}.torte figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.torte figure:hover img{transform:scale(1.04)}
+.f1{grid-column:1/6;aspect-ratio:3/4}.f2{grid-column:9/13;aspect-ratio:3/4;margin-top:34%}.f3{grid-column:6/9;aspect-ratio:3/4;align-self:start;margin-top:14%}
+.torte .cta{grid-column:1/13;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px;order:-1;margin-bottom:40px}.torte h2{font-size:clamp(44px,7.4vw,120px);letter-spacing:-.03em}
+.btn{display:inline-block;background:var(--choc);color:var(--sugar);text-decoration:none;padding:20px 34px;border-radius:99px;font-weight:500;white-space:nowrap;transition:background .3s}.btn:hover{background:var(--cocoa)}
+/* poseta */
+.visit{background:var(--blush);padding:clamp(90px,12vw,170px) var(--gut) 34px}
+.visit .g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:end}
+.visit h2{font-size:clamp(50px,10vw,170px);line-height:.9;letter-spacing:-.04em}
+.visit dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 28px;font-size:19px}.visit dt{color:var(--cocoa)}.visit dd{margin:0}
+.state{display:inline-flex;align-items:center;gap:10px;font-weight:500;margin-bottom:26px}.state i{width:10px;height:10px;border-radius:50%;background:#3f7a3a}.state.no i{background:#9a3a3a}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:22px;margin-top:clamp(70px,9vw,130px);font-size:14px}.end img{height:104px;width:auto}
+@media(max-width:760px){
+.bar nav a:not(:last-child){display:none}.stage{top:calc(50% - 3svh);width:min(88vw,50svh)}.word{top:calc(50% - 21svh)}
+.foot{flex-direction:column;align-items:center;text-align:center;gap:18px}.hint{margin-top:8px}.pick button{width:66px;height:66px}
+.say,.row,.row:nth-of-type(even),.visit .g{grid-template-columns:minmax(0,1fr)}.row:nth-of-type(even) .wipe{order:0}.oval{max-width:78vw}.vbtn{right:10%}
+.f1{grid-column:1/9}.f3{grid-column:9/13;margin-top:0;align-self:end}.f2{grid-column:4/13;margin-top:0}}
+.concept{position:fixed;left:16px;bottom:16px;z-index:60;background:#2a1e17;color:#fffaf7;font-size:12px;font-weight:600;padding:8px 14px;border-radius:999px;opacity:.9}
+@media(max-width:760px){.concept{left:50%;bottom:auto;top:78px;transform:translateX(-50%);white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="hero" id="hero">
+ <div class="world on" data-w="0" style="background:#bcc68c;color:#4d5a24"><div class="word" aria-hidden="true">Pistać</div></div>
+ <div class="world" data-w="1" style="background:#f0bccb;color:#6b2a33"><div class="word" aria-hidden="true">Čokolada</div></div>
+ <div class="world" data-w="2" style="background:#806bab;color:#f6dfb4"><div class="word" aria-hidden="true">Beze</div></div>
+ <div class="bar"><a href="#hero" aria-label="Slatki dan, početak"><img src="img/wordmark.png" alt="Slatki dan" width="490" height="105"></a>
+ <nav aria-label="Glavna"><a href="#sastojci">Od čega je</a><a href="#torte">Torte</a><a href="#poseta">Poseti nas</a></nav></div>
+ <div class="stage" id="stage">
+  <div class="cake on"><div><img src="img/paris-brest-2x.webp" width="722" height="650" alt="Paris-Brest sa kremom od pistaća"><canvas></canvas></div></div>
+  <div class="cake"><div><img src="img/cokoladna-2x.webp" width="654" height="466" alt="Čokoladna torta sa pločom od čokolade"><canvas></canvas></div></div>
+  <div class="cake"><div><img src="img/beze-2x.webp" width="692" height="605" alt="Torta sa zapečenim bezeom"><canvas></canvas></div></div>
+ </div>
+ <canvas id="sugar" aria-hidden="true"></canvas>
+ <div class="foot"><div><h1>Poslastičarnica u Novom Sadu, od 2007.</h1><span class="hint" id="hint">Pređi preko kolača i pospi ga šećerom.</span></div>
+ <div class="pick" role="group" aria-label="Izaberi kolač">
+ <button aria-pressed="true" aria-label="Pistać"><img src="img/paris-brest.webp" alt=""></button><button aria-pressed="false" aria-label="Čokolada"><img src="img/cokoladna.webp" alt=""></button><button aria-pressed="false" aria-label="Beze"><img src="img/beze.webp" alt=""></button></div></div>
+</header>
+<main>
+<section class="say"><div><h2>Uživanje je tek početak.</h2><p>Makaronsi, ekleri i torte, snimljeni u našoj radionici dok nastaju.</p></div>
+ <div class="vid"><div class="oval" id="oval"><video id="vid" src="img/radionica.mp4" muted loop playsinline preload="metadata" aria-label="Rad u radionici: punjenje makaronsa, ekleri, beze torta, prelivanje"></video></div><button class="vbtn" id="vbtn">Pauziraj</button></div></section>
+<section class="made" id="sastojci"><h2>Od čega je</h2>
+ <article class="row"><div class="wipe"><img src="img/k-su.webp" loading="lazy" alt="Gotov šu sa malinama"><div class="clip"><img src="img/s-malina.webp" loading="lazy" alt="Maline, vanila i maskarpone"></div><input type="range" min="0" max="100" value="50" aria-label="Šu: od sastojaka do kolača"></div><div><h3>Šu Malina vanila</h3><ul><li>Maline</li><li>Vanila</li><li>Maskarpone</li></ul></div></article>
+ <article class="row"><div class="wipe"><img src="img/k-ekler.webp" loading="lazy" alt="Gotov čokoladni ekler"><div class="clip"><img src="img/s-cokolada.webp" loading="lazy" alt="Table crne čokolade"></div><input type="range" min="0" max="100" value="50" aria-label="Ekler: od sastojaka do kolača"></div><div><h3>Ekler Čokolada</h3><ul><li>Crna čokolada</li></ul></div></article>
+ <article class="row"><div class="wipe"><img src="img/k-pb.webp" loading="lazy" alt="Gotov Paris-Brest"><div class="clip"><img src="img/s-pistac.webp" loading="lazy" alt="Pistaći, pasta i pralina od pistaća"></div><input type="range" min="0" max="100" value="50" aria-label="Paris-Brest: od sastojaka do kolača"></div><div><h3>Paris-Brest</h3><ul><li>Pralina od pistaća</li><li>Pasta od pistaća</li><li>Pistaći</li></ul></div></article>
+</section>
+<section class="torte" id="torte"><figure class="f1"><img src="img/foto-beze.webp" loading="lazy" alt="Torta sa zapečenim bezeom u kutiji"></figure><figure class="f3"><img src="img/foto-sprica.webp" loading="lazy" alt="Punjenje kolača kremom"></figure><figure class="f2"><img src="img/foto-coko.webp" loading="lazy" alt="Čokoladna torta"></figure>
+ <div class="cta"><h2>Torta za tvoj dan.</h2><a class="btn" href="tel:+381213013590">Pozovi 021 30 13 590</a></div></section>
+</main>
+<footer class="visit" id="poseta"><div class="g"><div><div class="state" id="state"><i></i><span>Svakog dana 8–22</span></div><h2>Balzakova 29</h2></div>
+ <dl><dt>Gde</dt><dd>Liman III, Novi Sad<br><a class="line" href="https://www.google.com/maps/search/?api=1&amp;query=Slatki+dan+Balzakova+29+Novi+Sad" target="_blank" rel="noopener">Otvori mapu</a></dd><dt>Kada</dt><dd>Svakog dana, 8–22</dd><dt>Telefon</dt><dd><a class="line" href="tel:+381213013590">021 30 13 590</a></dd><dt>Instagram</dt><dd><a class="line" href="https://www.instagram.com/slatkidan/" target="_blank" rel="noopener">@slatkidan</a></dd></dl></div>
+ <div class="end"><img src="img/monogram.png" alt="Slatki dan, 2007"><span>Predlog sajta, nije zvanična stranica.</span></div></footer>
+<div class="concept">Predlog sajta, nije zvanična stranica</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,hero=$('#hero'),stage=$('#stage'),worlds=$$('.world'),cakes=$$('.cake'),btns=$$('.pick button'),inks=['#2a1e17','#3b1a1c','#fffaf7'];
+let cur=0;
+function fit(){const W=hero.clientWidth,H=hero.clientHeight,m=W<760;worlds.forEach(w=>{const e=$('.word',w);e.style.fontSize='100px';const r=e.offsetWidth/100;e.style.fontSize=Math.min(W*(m?.92:.94)/r,H*(m?.34:.56))+'px'})}
+addEventListener('resize',()=>{fit();size()});document.fonts.ready.then(fit);fit();
+function go(i,x,y){if(i===cur)return;const p=cur;cur=i;worlds.forEach((w,k)=>{w.classList.remove('reveal');w.classList.toggle('prev',k===p);w.classList.toggle('on',k===i)});
+ const w=worlds[i];w.style.setProperty('--x',x+'px');w.style.setProperty('--y',y+'px');void w.offsetWidth;w.classList.add('reveal');
+ cakes.forEach((c,k)=>{c.classList.toggle('on',k===i);c.classList.toggle('out',k===p)});setTimeout(()=>{cakes[p].classList.remove('out');const c=$('canvas',cakes[p]);c.getContext('2d').clearRect(0,0,c.width,c.height)},620);
+ btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));hero.style.setProperty('--ink',inks[i]);hero.classList.toggle('light',i===2);if(!calm)setTimeout(sift,900)}
+btns.forEach((b,i)=>b.onclick=()=>{const r=b.getBoundingClientRect(),h=hero.getBoundingClientRect();go(i,r.x+r.width/2-h.x,r.y+r.height/2-h.y)});
+/* secer: cestice padaju i lepe se samo na kolac (po alfa maski izreza) */
+const sc=$('#sugar'),cx=sc.getContext('2d');let P=[],dpr=1,vis=true,raf=0;const masks=[];
+function size(){dpr=Math.min(devicePixelRatio||1,2);sc.width=hero.clientWidth*dpr;sc.height=hero.clientHeight*dpr}size();
+cakes.forEach((c,i)=>{const im=$('img',c),cv=$('canvas',c);const ok=()=>{cv.width=im.naturalWidth;cv.height=im.naturalHeight;const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;const g=o.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);try{masks[i]=g.getImageData(0,0,o.width,o.height).data}catch(e){masks[i]=null}};im.complete&&im.naturalWidth?ok():im.onload=ok});
+function emit(x,y,n){if(calm)return;for(let k=0;k<n&&P.length<900;k++){const a=Math.random()*6.28,d=Math.random()*34;P.push({x:x+Math.cos(a)*d,y:y+Math.sin(a)*d*.5,vx:(Math.random()-.5)*.5,vy:.6+Math.random()*1.4,r:.5+Math.random()*1.25,t:y+25+Math.random()*130,s:0})}run()}
+function tick(){raf=0;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,hero.clientWidth,hero.clientHeight);if(!P.length||!vis){P=[];return}
+ const h=hero.getBoundingClientRect(),cv=$('canvas',cakes[cur]),r=cv.getBoundingClientRect(),g=cv.getContext('2d'),k=cv.width/r.width,M=masks[cur];cx.fillStyle='#fff';
+ P=P.filter(p=>{p.vy=Math.min(p.vy+.06,4);p.x+=p.vx;p.y+=p.vy;
+  if(!p.s&&p.y>p.t){p.s=1;const u=(p.x+h.x-r.x)*k|0,v=(p.y+h.y-r.y)*k|0;if(M&&u>=0&&v>=0&&u<cv.width&&v<cv.height&&M[(v*cv.width+u)*4+3]>200){g.globalAlpha=.55+Math.random()*.4;g.fillStyle='#fffdfb';g.beginPath();g.arc(u,v,p.r*k*.95,0,7);g.fill();return false}}
+  cx.globalAlpha=.9;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();return p.y<hero.clientHeight});run()}
+function run(){if(!raf)raf=requestAnimationFrame(tick)}
+function sift(){const h=hero.getBoundingClientRect(),r=stage.getBoundingClientRect();let n=0;const id=setInterval(()=>{if(!vis||++n>46)return clearInterval(id);emit(r.x-h.x+r.width*(.2+.6*(n/46)),r.y-h.y+r.height*.08+Math.sin(n*.9)*8,7)},24)}
+hero.addEventListener('pointermove',e=>{const h=hero.getBoundingClientRect();emit(e.clientX-h.x,e.clientY-h.y-20,e.pointerType==='mouse'?4:6);
+ if(!calm&&e.pointerType==='mouse'){const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;stage.style.setProperty('--px',-nx*34+'px');stage.style.setProperty('--py',-ny*20+'px');$$('.word').forEach(w=>w.style.translate=nx*26+'px '+ny*12+'px')}});
+stage.addEventListener('pointerdown',e=>{const h=hero.getBoundingClientRect();emit(e.clientX-h.x,e.clientY-h.y-50,90)});
+if(matchMedia('(hover:none)').matches)$('#hint').textContent='Dodirni kolač i pospi ga šećerom.';if(calm)$('#hint').hidden=true;
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);if(!calm)setTimeout(sift,900);
+/* video */
+const v=$('#vid'),vb=$('#vbtn');let held=calm;const lab=()=>vb.textContent=v.paused?'Pusti':'Pauziraj';v.onplay=v.onpause=lab;lab();
+vb.onclick=()=>{held=!v.paused;held?v.pause():v.play()};
+new IntersectionObserver(e=>e[0].isIntersecting&&!held?v.play().catch(()=>{}):v.pause(),{threshold:.2}).observe(v);
+/* prelaz sastojci -> kolac */
+const wipes=$$('.wipe').map(w=>({w,i:$('input',w),own:calm}));wipes.forEach(o=>o.i.addEventListener('input',()=>{o.own=true;o.w.style.setProperty('--w',o.i.value+'%')}));
+let q=0;function scr(){q=0;const H=innerHeight;wipes.forEach(o=>{if(o.own)return;const r=o.w.getBoundingClientRect();if(r.bottom<-50||r.top>H+50)return;const t=Math.max(0,Math.min(1,(H*.42-(r.top+r.height/2-H*.28))/(H*.5)));const x=100-100*(t*t*(3-2*t));o.w.style.setProperty('--w',x+'%');o.i.value=x});
+ const b=$('#oval').getBoundingClientRect();if(!calm)$('#oval').style.setProperty('--rot',((b.top+b.height/2)/H-.5)*-14-3+'deg')}
+addEventListener('scroll',()=>{q||(q=requestAnimationFrame(scr))},{passive:true});scr();
+/* otvoreno */
+function open(){const h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Belgrade',hour:'2-digit',hour12:false}).format(new Date())%24,o=h>=8&&h<22,s=$('#state');s.classList.toggle('no',!o);$('span',s).textContent=o?'Otvoreno sada, do 22':h<8?'Zatvoreno, otvaramo u 8':'Zatvoreno, otvaramo sutra u 8'}open();setInterval(open,60000);
+</script></body></html>
