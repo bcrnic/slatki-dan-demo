@@ -211,6 +211,11 @@ footer{background:var(--cocoa);color:#d9c8bd;padding:90px 0 40px;margin-top:0}
   footer{padding-bottom:90px}
 }
 </style>
+<style>/* kursor sa repom (cursor.js) */
+.sd-cursor{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+html.sd-cursor-on,html.sd-cursor-on *{cursor:none}
+html.sd-cursor-on :is(input,textarea,select,[contenteditable]){cursor:auto}
+</style>
 </head>
 <body>
 
@@ -484,5 +489,6 @@ $('builder').addEventListener('submit',e=>{
   $('err').textContent='Predlog sajta: upit nije poslat. Za pravu porudžbinu pozovite 021 30 13 590.';
 });
 </script>
+<script src="cursor.js?v=2"></script>
 </body>
 </html>

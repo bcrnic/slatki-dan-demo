@@ -6,7 +6,6 @@ Ovo nije zvanični sajt: stranica ima `noindex`, oznaku „Predlog sajta“ i fo
 Fotografije i logo su sa postojećeg sajta poslastičarnice i koriste se samo za ovaj predlog.
 
 Verzije:
-- `/` redizajn, jedna stranica
+- `/` redizajn, jedna stranica, sa kursorom koji ostavlja rep (cursor.js, samo za miš)
 - `/secer/` kolač u heroju, posipanje šećerom u prahu
 - `/6-stranica/` sajt sa 6 stranica (ponuda, torte, korpa, o nama, kontakt)
-- `/intro/` redizajn sa uvodom: posetilac mišem ili prstom ispisuje SD monogram čokoladom
