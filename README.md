@@ -9,3 +9,4 @@ Verzije:
 - `/` redizajn, jedna stranica
 - `/secer/` kolač u heroju, posipanje šećerom u prahu
 - `/6-stranica/` sajt sa 6 stranica (ponuda, torte, korpa, o nama, kontakt)
+- `/intro/` redizajn sa uvodom: posetilac mišem ili prstom ispisuje SD monogram čokoladom
