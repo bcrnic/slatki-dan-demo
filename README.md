@@ -8,3 +8,4 @@ Fotografije i logo su sa postojećeg sajta poslastičarnice i koriste se samo za
 Verzije:
 - `/` redizajn, jedna stranica
 - `/secer/` kolač u heroju, posipanje šećerom u prahu
+- `/6-stranica/` sajt sa 6 stranica (ponuda, torte, korpa, o nama, kontakt)

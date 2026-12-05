@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Torte po porudžbini — Slatki dan, Novi Sad  (predlog sajta)</title>
+  <meta name="description" content="Torte po porudžbini za rođendane, venčanja i krštenja. Slatki dan, Novi Sad.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#F6E1EA">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="torte">
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs"><a href="index.html" class="link-u">Početna</a> / Torte po porudžbini</p>
+      <h1 class="h1" data-split="now">Torta za <em>vaš</em> trenutak</h1>
+      <p class="lead" data-fade>Rođendan, venčanje, krštenje ili proslava u firmi. Sastavite tortu u tri koraka, a mi vas zovemo da potvrdimo detalje.</p>
+    </div>
+    <img class="deco" src="assets/logo.png" alt="">
+  </section>
+
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <div class="gallery-row">
+        <div class="r-img"><img src="assets/foto-5.jpg" alt="Čokoladna torta" loading="lazy"></div>
+        <div class="r-img"><img src="assets/foto-4.jpg" alt="Torta sa zapečenim bezeom" loading="lazy"></div>
+        <div class="r-img"><img src="assets/poster-1.jpg" alt="Torta sa natpisom" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow" data-fade>Kako funkcioniše</span><h2 class="h2" style="margin-top:20px" data-split>Tri koraka do <em>savršene torte</em></h2></div></div>
+      <div class="how">
+        <div class="how-card" data-fade><b>01</b><h3 class="h3">Izaberi</h3><p class="muted">Povod i veličinu (opcije su primer).</p></div>
+        <div class="how-card" data-fade><b>02</b><h3 class="h3">Prilagodi</h3><p class="muted">Ukus, dekoraciju, natpis i fotografiju za inspiraciju.</p></div>
+        <div class="how-card" data-fade><b>03</b><h3 class="h3">Preuzmi</h3><p class="muted">Potvrđujemo cenu telefonom, a vi tortu preuzimate u Balzakovoj 29.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-blush" id="porudzbina">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow" data-fade>Porudžbina</span><h2 class="h2" style="margin-top:20px" data-split>Sastavite <em>svoju tortu</em></h2></div></div>
+      <div class="wizard" data-wizard>
+        <form class="wizard-main" novalidate>
+          <div class="progress" aria-hidden="true"><div class="cur"><i></i><span>Povod</span></div><div><i></i><span>Ukus</span></div><div><i></i><span>Detalji</span></div></div>
+
+          <div class="step is-active" data-step="0">
+            <h3>Za koji povod?</h3>
+            <div class="choice-grid" data-occasions></div>
+            <h3>Koliko parčadi?</h3>
+            <div class="choice-grid" data-sizes></div>
+            <div class="step-nav"><span></span><button type="button" class="btn btn-dark" data-next>Dalje →</button></div>
+          </div>
+
+          <div class="step" data-step="1">
+            <h3>Ukus</h3>
+            <div class="choice-grid" data-flavors></div>
+            <h3>Dekoracija</h3>
+            <div class="choice-grid" data-decos></div>
+            <div class="field"><label for="txt">Natpis na torti (opciono)</label><input id="txt" name="text" maxlength="40" placeholder="npr. Srećan 30. rođendan, Ana!"></div>
+            <div class="step-nav"><button type="button" class="btn btn-line" data-prev>← Nazad</button><button type="button" class="btn btn-dark" data-next>Dalje →</button></div>
+          </div>
+
+          <div class="step" data-step="2">
+            <h3>Datum i kontakt</h3>
+            <label class="upload" for="ref"><span data-up-prev style="font-size:28px">＋</span><span><strong>Fotografija za inspiraciju</strong><br><small class="muted">Opciono · JPG ili PNG</small></span></label>
+            <input type="file" id="ref" accept="image/*" hidden>
+            <div class="form-grid">
+              <div class="field"><label for="date">Datum preuzimanja</label><input type="date" id="date" name="date" required><span class="err">Izaberite datum.</span></div>
+              <div class="field"><label for="name">Ime i prezime</label><input id="name" name="name" autocomplete="name" required><span class="err">Unesite ime.</span></div>
+              <div class="field"><label for="phone">Telefon</label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="06x xxx xxxx"><span class="err">Unesite ispravan broj telefona.</span></div>
+              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err">Unesite ispravan email.</span></div>
+              <div class="field full"><label for="note">Napomena</label><textarea id="note" name="note" placeholder="Alergije, boje, tema…"></textarea></div>
+            </div>
+            <div class="step-nav"><button type="button" class="btn btn-line" data-prev>← Nazad</button><button type="submit" class="btn btn-dark">Pošalji upit</button></div>
+          </div>
+        </form>
+
+        <aside class="summary" aria-live="polite">
+          <span class="eyebrow">Vaša torta</span>
+          <dl data-sum></dl>
+          <div><small>Cena</small><div class="total" data-total style="font-size:22px">Po potvrdi</div></div>
+          <small>Cene i rokove dopisuje poslastičarnica. Opcije u formi su primer.</small>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+(() => {
+  const { $, $$ } = SD;
+  const O = SD.cakeOptions;
+  const wiz = $('[data-wizard]'), form = $('form', wiz);
+  const radio = (name, items, label, sub) => items.map((it, i) => `<label class="choice"><input type="radio" name="${name}" value="${i}" ${i === 0 ? 'checked' : ''}><span>${label(it)}${sub ? `<small>${sub(it)}</small>` : ''}</span></label>`).join('');
+  $('[data-occasions]').innerHTML = radio('occ', O.occasions, (o) => o);
+  $('[data-sizes]').innerHTML = radio('size', O.sizes, (s) => s.s === 20 ? '20+ parčadi' : s.s + ' parčadi');
+  $('[data-flavors]').innerHTML = radio('flavor', O.flavors, (f) => f.n);
+  $('[data-decos]').innerHTML = radio('deco', O.decorations, (d) => d.n);
+
+  const val = (n) => +(form.querySelector(`input[name="${n}"]:checked`)?.value || 0);
+  function state() {
+    const size = O.sizes[val('size')], flavor = O.flavors[val('flavor')], deco = O.decorations[val('deco')];
+    return { occ: O.occasions[val('occ')], size, flavor, deco, text: $('#txt').value.trim(), date: $('#date').value };
+  }
+  function summary() {
+    const s = state();
+    $('[data-sum]').innerHTML = [['Povod', s.occ], ['Veličina', s.size.s === 20 ? '20+ parčadi' : s.size.s + ' parčadi'], ['Ukus', s.flavor.n], ['Dekoracija', s.deco.n], ['Natpis', s.text || '—'], ['Datum', s.date ? new Date(s.date).toLocaleDateString('sr-RS') : '—']]
+      .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  }
+  form.addEventListener('input', summary); form.addEventListener('change', summary);
+  summary();
+
+  // rok za porudžbinu dopisuje poslastičarnica
+  const min = new Date(); min.setDate(min.getDate() + 1);
+  $('#date').min = min.toISOString().slice(0, 10);
+
+  let step = 0;
+  const go = (n) => {
+    step = n;
+    $$('.step', form).forEach((s, i) => s.classList.toggle('is-active', i === n));
+    $$('.progress > div', form).forEach((d, i) => { d.classList.toggle('done', i < n); d.classList.toggle('cur', i === n); });
+    const top = wiz.getBoundingClientRect().top + scrollY - 110;
+    if (scrollY > top) SD.lenis ? SD.lenis.scrollTo(top) : scrollTo({ top, behavior: 'smooth' });
+  };
+  form.addEventListener('click', (e) => { if (e.target.closest('[data-next]')) go(step + 1); if (e.target.closest('[data-prev]')) go(step - 1); });
+
+  $('#ref').addEventListener('change', (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader(); r.onload = () => { $('[data-up-prev]').outerHTML = `<img data-up-prev src="${r.result}" alt="Vaša fotografija">`; }; r.readAsDataURL(f);
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const checks = [
+      ['#date', (v) => v && v >= $('#date').min],
+      ['#name', (v) => v.trim().length > 1],
+      ['#phone', (v) => /^[+\d][\d\s/-]{7,}$/.test(v.trim())],
+      ['#email', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())],
+    ];
+    let ok = true;
+    checks.forEach(([sel, fn]) => { const inp = $(sel); const good = fn(inp.value); inp.closest('.field').classList.toggle('invalid', !good); if (!good && ok) { inp.focus(); ok = false; } });
+    if (!ok) return;
+    const who = $('#name').value.trim().replace(/[<>&]/g, '');
+    form.innerHTML = `<div class="success">
+      <svg class="check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52 l14 14 l26 -30"/></svg>
+      <h3 class="h2">Hvala, ${who}!</h3>
+      <p class="lead" style="margin:0 auto">Ovo je predlog sajta: upit nije poslat. Za pravu porudžbinu pozovite 021 30 13 590.</p>
+      <a href="ponuda.html" class="btn btn-line">Pogledaj ponudu</a></div>`;
+  });
+
+  SD.intro((d) => setTimeout(() => SD.reveal(), d * 1000));
+})();
+</script>
+</body>
+</html>

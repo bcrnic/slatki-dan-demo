@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O nama — Slatki dan, Novi Sad  (predlog sajta)</title>
+  <meta name="description" content="Slatki dan je poslastičarnica u Balzakovoj 29 u Novom Sadu od 2007. Radionica i sastojci.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#F6E1EA">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="o-nama">
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs"><a href="index.html" class="link-u">Početna</a> / O nama</p>
+      <h1 class="h1" data-split="now">O <em>nama</em></h1>
+      <p class="lead" data-fade>Slatki dan, Balzakova 29, Novi Sad. Od 2007.</p>
+    </div>
+    <img class="deco" src="assets/logo.png" alt="">
+  </section>
+
+  <section class="section">
+    <div class="container story">
+      <div class="story-imgs">
+        <div class="img-a r-img"><img src="assets/foto-1.jpg" alt="Paris-Brest" loading="lazy"></div>
+        <div class="img-b r-img"><img src="assets/poster-2.jpg" alt="Ekleri sa malinama" loading="lazy"></div>
+      </div>
+      <div>
+        <p class="big-quote" data-split>Uživanje je <em>tek početak</em>.</p>
+        <p class="sign" data-fade>— Slatki dan</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-blush">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow" data-fade>Priča</span><h2 class="h2" style="margin-top:20px" data-split>Od <em>2007.</em></h2></div></div>
+      <p class="lead" data-fade>Mesto za priču o poslastičarnici i ljudima koji je vode. Tekst i godine dopisuje vlasnik.</p>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container chef">
+      <div class="chef-video r-img"><video src="assets/video-4.mp4" poster="assets/poster-4.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Rad sa čokoladom u radionici"></video></div>
+      <div>
+        <span class="eyebrow" data-fade>Proizvodnja</span>
+        <h2 class="h2" style="margin:22px 0 28px" data-split>Iz naše <em>radionice</em></h2>
+        <p class="lead" data-fade>Od sastojaka do gotovog kolača, na snimku.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" style="padding-top:0">
+    <div class="container">
+      <div class="values">
+        <div class="value" data-fade><b>01</b><div><h3 class="h3">Šu Malina vanila</h3><p class="muted">Maline, vanila, maskarpone.</p></div></div>
+        <div class="value" data-fade><b>02</b><div><h3 class="h3">Ekler Čokolada</h3><p class="muted">Crna čokolada.</p></div></div>
+        <div class="value" data-fade><b>03</b><div><h3 class="h3">Paris-Brest</h3><p class="muted">Pralina od pistaća, pasta od pistaća, pistaći.</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+(() => {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: .2 });
+  SD.$$('video[data-autoplay]').forEach((v) => io.observe(v));
+  SD.intro((d) => setTimeout(() => {
+    SD.reveal();
+    if (window.gsap && !SD.reduced) gsap.to('.tl-line', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '[data-timeline]', start: 'top 70%', end: 'bottom 60%', scrub: true } });
+  }, d * 1000));
+})();
+</script>
+</body>
+</html>

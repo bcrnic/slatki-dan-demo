@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Porudžbina — Slatki dan  (predlog sajta)</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F6E1EA">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="korpa">
+<main>
+  <section class="page-hero" style="padding-bottom:48px">
+    <div class="container">
+      <p class="crumbs"><a href="ponuda.html" class="link-u">Ponuda</a> / Porudžbina</p>
+      <h1 class="h1" data-split="now">Vaša <em>porudžbina</em></h1>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:56px">
+    <div class="container checkout" data-checkout>
+      <form class="wizard-main" novalidate data-form>
+        <h2 class="h3" style="margin-bottom:24px">Termin preuzimanja</h2>
+        <div class="field" style="margin-bottom:20px"><label>Dan</label><div class="choice-grid" data-days style="grid-template-columns:repeat(auto-fit,minmax(78px,1fr))"></div></div>
+        <div class="field" style="margin-bottom:36px"><label>Vreme</label><div class="slots" data-slots></div><span class="err" data-slot-err>Izaberite termin.</span></div>
+        <h2 class="h3" style="margin-bottom:24px">Vaši podaci</h2>
+        <div class="form-grid">
+          <div class="field"><label for="o-name">Ime i prezime</label><input id="o-name" autocomplete="name" required><span class="err">Unesite ime.</span></div>
+          <div class="field"><label for="o-phone">Telefon</label><input id="o-phone" type="tel" autocomplete="tel" required placeholder="06x xxx xxxx"><span class="err">Unesite ispravan broj telefona.</span></div>
+          <div class="field full"><label for="o-email">Email</label><input id="o-email" type="email" autocomplete="email" required><span class="err">Unesite ispravan email.</span></div>
+          <div class="field full"><label for="o-note">Napomena (opciono)</label><textarea id="o-note" placeholder="Npr. svećice, poklon pakovanje…"></textarea></div>
+        </div>
+        <p class="note" style="margin:28px 0">Preuzimanje u radnji, Balzakova 29. Način plaćanja dopisuje poslastičarnica.</p>
+        <button class="btn btn-dark" type="submit" style="width:100%;justify-content:center">Potvrdi porudžbinu</button>
+      </form>
+      <aside class="summary" data-summary></aside>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+(() => {
+  const { $, $$ } = SD;
+  const wrap = $('[data-checkout]');
+  const days = ['Danas', 'Sutra'];
+  const dayNames = ['ned', 'pon', 'uto', 'sre', 'čet', 'pet', 'sub'];
+  const dates = [...Array(6)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
+  $('[data-days]').innerHTML = dates.map((d, i) => `<label class="choice"><input type="radio" name="day" value="${i}" ${i === 0 ? 'checked' : ''}><span>${days[i] || dayNames[d.getDay()]}<small>${d.getDate()}.${d.getMonth() + 1}.</small></span></label>`).join('');
+
+  function slots() {
+    const di = +$('input[name=day]:checked').value;
+    const now = new Date();
+    const html = [];
+    for (let h = 8; h < 22; h++) for (const m of [0, 30]) {
+      const t = new Date(dates[di]); t.setHours(h, m);
+      const dis = t < now;
+      html.push(`<label class="choice"><input type="radio" name="slot" value="${h}:${m || '00'}" ${dis ? 'disabled' : ''}><span>${String(h).padStart(2, '0')}:${m ? '30' : '00'}</span></label>`);
+    }
+    $('[data-slots]').innerHTML = html.join('');
+  }
+  $('[data-days]').addEventListener('change', slots); slots();
+
+  function summary() {
+    const s = $('[data-summary]');
+    if (!SD.cart.items.length) {
+      wrap.innerHTML = `<div class="c-empty" style="grid-column:1/-1"><p class="h2">Korpa je prazna</p><p class="muted" style="margin:12px 0 28px">Dodajte nešto slatko iz naše ponude.</p><a class="btn btn-dark" href="ponuda.html">Pogledaj ponudu</a></div>`;
+      return;
+    }
+    s.innerHTML = `<span class="eyebrow">Pregled</span><dl>${SD.cart.items.map((i) => { const p = SD.byId(i.id); return `<div><dt>${i.qty} × ${p.name}</dt><dd>${p.unit}</dd></div>`; }).join('')}</dl>
+      <div><small>Cena</small><div class="total" style="font-size:22px">Po potvrdi</div></div>
+      <button class="btn btn-light" type="button" data-cart-open style="justify-content:center">Izmeni korpu</button>`;
+  }
+  document.addEventListener('cart:change', () => { if ($('[data-summary]')) summary(); });
+  summary();
+
+  const form = $('[data-form]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let ok = true;
+    const slot = $('input[name=slot]:checked');
+    $('[data-slot-err]').closest('.field').classList.toggle('invalid', !slot);
+    if (!slot) ok = false;
+    [['#o-name', (v) => v.trim().length > 1], ['#o-phone', (v) => /^[+\d][\d\s/-]{7,}$/.test(v.trim())], ['#o-email', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())]].forEach(([s, fn]) => {
+      const i = $(s), g = fn(i.value); i.closest('.field').classList.toggle('invalid', !g); if (!g && ok) { i.focus(); ok = false; }
+    });
+    if (!ok) return;
+    const di = +$('input[name=day]:checked').value;
+    const when = `${days[di] || dates[di].toLocaleDateString('sr-RS')} u ${slot.value}`;
+    SD.cart.clear();
+    wrap.innerHTML = `<div class="success" style="grid-column:1/-1">
+      <svg class="check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52 l14 14 l26 -30"/></svg>
+      <h2 class="h2">Ovako izgleda potvrda</h2>
+      <p class="lead" style="margin:0 auto">Termin: <strong>${when}</strong>, Balzakova 29. Ovo je predlog sajta: porudžbina nije poslata.</p>
+      <a href="index.html" class="btn btn-line">Nazad na početnu</a></div>`;
+    scrollTo({ top: 0 });
+  });
+
+  SD.intro((d) => setTimeout(() => SD.reveal(), d * 1000));
+})();
+</script>
+</body>
+</html>

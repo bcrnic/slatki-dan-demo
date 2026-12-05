@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt — Slatki dan, Balzakova 29, Novi Sad  (predlog sajta)</title>
+  <meta name="description" content="Slatki dan, Balzakova 29, Novi Sad. Radno vreme svaki dan 08–22. Pišite nam ili svratite.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#F6E1EA">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="kontakt">
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs"><a href="index.html" class="link-u">Početna</a> / Kontakt</p>
+      <h1 class="h1" data-split="now">Tu smo, <em>svaki dan</em></h1>
+      <p class="lead" data-fade>Od 8 ujutru do 10 uveče, u Balzakovoj 29. Za porudžbine, pitanja ili samo dobar kolač.</p>
+    </div>
+    <img class="deco" src="assets/logo.png" alt="">
+  </section>
+
+  <section class="section">
+    <div class="container contact">
+      <div>
+        <dl class="info-list" style="margin-top:0">
+          <div data-fade><dt>Adresa</dt><dd>Balzakova 29<br>21000 Novi Sad</dd></div>
+          <div data-fade><dt>Radno vreme</dt><dd>Ponedeljak – nedelja<br>08:00 – 22:00</dd></div>
+          <div data-fade><dt>Telefon</dt><dd><a class="link-u" href="tel:+381213013590">021 30 13 590</a></dd></div>
+          <div data-fade><dt>Instagram</dt><dd><a class="link-u" href="https://www.instagram.com/slatkidan/" target="_blank" rel="noopener">@slatkidan ↗</a></dd></div>
+        </dl>
+        <div class="map r-img" style="margin-top:48px"><iframe title="Mapa — Balzakova 29, Novi Sad" loading="lazy" src="https://maps.google.com/maps?q=Balzakova%2029%2C%20Novi%20Sad&z=16&output=embed"></iframe></div>
+      </div>
+      <div class="contact-card" data-fade>
+        <h2 class="h2" style="margin-bottom:12px">Pišite nam</h2>
+        <p class="muted" style="margin-bottom:32px">Primer forme, poruka se ne šalje.</p>
+        <form class="form-grid" data-contact novalidate>
+          <div class="field"><label for="c-name">Ime</label><input id="c-name" autocomplete="name" required><span class="err">Unesite ime.</span></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" required><span class="err">Unesite ispravan email.</span></div>
+          <div class="field full"><label for="c-topic">Tema</label><select id="c-topic"><option>Pitanje o porudžbini</option><option>Torta po porudžbini</option><option>Saradnja</option><option>Drugo</option></select></div>
+          <div class="field full"><label for="c-msg">Poruka</label><textarea id="c-msg" required></textarea><span class="err">Napišite poruku.</span></div>
+          <div class="field full"><button class="btn btn-dark" type="submit" style="justify-content:center">Pošalji poruku</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+(() => {
+  const f = SD.$('[data-contact]');
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let ok = true;
+    [['#c-name', (v) => v.trim().length > 1], ['#c-email', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)], ['#c-msg', (v) => v.trim().length > 2]].forEach(([s, fn]) => {
+      const i = SD.$(s), g = fn(i.value); i.closest('.field').classList.toggle('invalid', !g); if (!g && ok) { i.focus(); ok = false; }
+    });
+    if (!ok) return;
+    f.outerHTML = `<div class="success"><svg class="check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52 l14 14 l26 -30"/></svg><h3 class="h3">Ovako izgleda potvrda</h3><p class="muted">Predlog sajta: poruka nije poslata.</p></div>`;
+  });
+  SD.intro((d) => setTimeout(() => SD.reveal(), d * 1000));
+})();
+</script>
+</body>
+</html>
