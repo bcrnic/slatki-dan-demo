@@ -15,17 +15,26 @@
   v.preload = 'auto';
   v.muted = true;
 
-  function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  var inView = true, off = false;
+  function play() {
+    if (off || !inView || document.hidden || !v.paused) return;
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
-      es.forEach(function (e) { e.isIntersecting ? play() : v.pause(); });
+      es.forEach(function (e) {
+        inView = e.isIntersecting;
+        inView ? play() : v.pause();
+      });
     }, { threshold: 0.05 }).observe(v);
-  } else {
-    play();
   }
+  v.addEventListener('canplay', play);
+  document.addEventListener('visibilitychange', play);
+  play();
 
   reduce.addEventListener && reduce.addEventListener('change', function (e) {
-    if (e.matches) { v.pause(); v.removeAttribute('src'); v.load(); }
+    if (e.matches) { off = true; v.pause(); v.removeAttribute('src'); v.load(); }
   });
 })();
