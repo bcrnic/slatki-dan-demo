@@ -7,5 +7,6 @@ Fotografije i logo su sa postojećeg sajta poslastičarnice i koriste se samo za
 
 Verzije:
 - `/` redizajn, jedna stranica, sa kursorom koji ostavlja rep (cursor.js, samo za miš)
+  i hero filmom Paris-Bresta (hero-film.js, video/). Film je napravljen AI alatom (Higgsfield) iz njihove prave fotografije.
 - `/secer/` kolač u heroju, posipanje šećerom u prahu
 - `/6-stranica/` sajt sa 6 stranica (ponuda, torte, korpa, o nama, kontakt)
