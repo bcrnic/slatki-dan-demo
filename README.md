@@ -10,3 +10,4 @@ Verzije:
   i hero filmom Paris-Bresta (hero-film.js, video/). Film je napravljen AI alatom (Higgsfield) iz njihove prave fotografije.
 - `/secer/` kolač u heroju, posipanje šećerom u prahu
 - `/6-stranica/` sajt sa 6 stranica (ponuda, torte, korpa, o nama, kontakt)
+- `/brand/` jedan samostalan fajl: skrol vodi hero film, radionica sa zakucanim fotkama, horizontalna vitrina
